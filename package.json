@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "mainnet:run": "tsx scripts/run-mainnet-flow.mts"
   },
   "dependencies": {
     "@altananetwork/sdk": "^1.2.0",

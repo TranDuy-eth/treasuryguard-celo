@@ -1,0 +1,29 @@
+{
+  "status": "awaiting_funding",
+  "chainId": 42220,
+  "network": "Celo Mainnet",
+  "altanaWalletAddress": "0x5a2E5132001070A7dBce317b53c82f5a8193207F",
+  "payoutWalletAddress": "0x45351CD73e5ba8a0Ce1e3C395720316b53E2B517",
+  "loopsAttributionCode": "celo_0c1065e6c683",
+  "erc8004": {
+    "registry": "0x8004A169FB4a3325136EB29fA0ceB6D2e539a432",
+    "agentId": null,
+    "registrationTxHash": null,
+    "scanUrl": null
+  },
+  "sessionPolicy": {
+    "dailyUsdtCap": "1.50 USD₮",
+    "dailyCeloHeadroom": "0.25 CELO",
+    "expiryWindow": "24 hours",
+    "allowlistedContracts": [
+      "0x48065fbBE25f71C9282ddf5e1cD6D6A887483D5e",
+      "0xa9AA0a64769cBed4d3B1Ceb4Df01CdE915C235b3"
+    ],
+    "revoked": false
+  },
+  "transactions": [],
+  "guardrailRejections": [],
+  "textileCorridorSwap": null,
+  "activationRequirement": "Fund 0x5a2E5132001070A7dBce317b53c82f5a8193207F on Celo Mainnet with ~20 CELO (covers 2x KeyStore registration fee @ ~8.6 CELO each + gas) and >= 0.10 USD₮ (or >= 1.20 USD₮ with TEXTILE_API_KEY for live Textile FX swap), then run: npm run mainnet:run",
+  "updatedAt": "2026-12-02T21:27:30.000Z"
+}
