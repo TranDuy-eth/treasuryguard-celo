@@ -1,5 +1,5 @@
 {
-  "status": "awaiting_funding",
+  "status": "executed",
   "chainId": 42220,
   "network": "Celo Mainnet",
   "altanaWalletAddress": "0x5a2E5132001070A7dBce317b53c82f5a8193207F",
@@ -7,23 +7,130 @@
   "loopsAttributionCode": "celo_0c1065e6c683",
   "erc8004": {
     "registry": "0x8004A169FB4a3325136EB29fA0ceB6D2e539a432",
-    "agentId": null,
-    "registrationTxHash": null,
-    "scanUrl": null
+    "agentId": "10213",
+    "registrationTxHash": "0x6263382bef64d0a49a309b220b4aee0889540c508b271f7d38387b5cd1548202",
+    "scanUrl": "https://8004scan.io/agents/celo/10213"
   },
   "sessionPolicy": {
-    "dailyUsdtCap": "1.50 USD₮",
-    "dailyCeloHeadroom": "0.25 CELO",
+    "dailyUsdtCap": "0.10 USD₮",
+    "dailyCeloHeadroom": "2.00 CELO",
     "expiryWindow": "24 hours",
     "allowlistedContracts": [
       "0x48065fbBE25f71C9282ddf5e1cD6D6A887483D5e",
       "0xa9AA0a64769cBed4d3B1Ceb4Df01CdE915C235b3"
     ],
-    "revoked": false
+    "revoked": true
   },
-  "transactions": [],
-  "guardrailRejections": [],
+  "transactions": [
+    {
+      "step": "liquidityPrepSwap",
+      "label": "Tagged Uniswap V3 Liquidity Swap (3 CELO -> 0.1737 USD₮)",
+      "hash": "0xb9cfb7a6fa6c89b8459c7f4ec2a337fe743266ecf6f6f3373400c0d634c0f2b4",
+      "blockNumber": 84325252,
+      "attributionCodes": [
+        "celo_0c1065e6c683"
+      ],
+      "celoscanUrl": "https://celoscan.io/tx/0xb9cfb7a6fa6c89b8459c7f4ec2a337fe743266ecf6f6f3373400c0d634c0f2b4"
+    },
+    {
+      "step": "grantSession",
+      "label": "Altana KeyStore Session Key Grant ($0.10/day Cap + Allowlist + 24h TTL)",
+      "hash": "0x43c3c3262fe9d27912efc65ee1a696403279d45bd0018312c2c4774d24fd3d55",
+      "blockNumber": 84325719,
+      "attributionCodes": [
+        "altana"
+      ],
+      "celoscanUrl": "https://celoscan.io/tx/0x43c3c3262fe9d27912efc65ee1a696403279d45bd0018312c2c4774d24fd3d55"
+    },
+    {
+      "step": "erc8004Identity",
+      "label": "ERC-8004 Agent Identity Mint (#10213)",
+      "hash": "0x6263382bef64d0a49a309b220b4aee0889540c508b271f7d38387b5cd1548202",
+      "blockNumber": 84325739,
+      "attributionCodes": [
+        "altana"
+      ],
+      "celoscanUrl": "https://celoscan.io/tx/0x6263382bef64d0a49a309b220b4aee0889540c508b271f7d38387b5cd1548202"
+    },
+    {
+      "step": "authorizedPayout1",
+      "label": "Session Agent Micro-Payout #1 (0.03 USD₮)",
+      "hash": "0xf18a23f0a14db9603c7c3251276b7248bbfc5e646364b14d72e177ef949e366d",
+      "blockNumber": 84325746,
+      "attributionCodes": [
+        "altana",
+        "treasuryguard",
+        "celo_0c1065e6c683"
+      ],
+      "celoscanUrl": "https://celoscan.io/tx/0xf18a23f0a14db9603c7c3251276b7248bbfc5e646364b14d72e177ef949e366d"
+    },
+    {
+      "step": "authorizedPayout2",
+      "label": "Session Agent Micro-Payout #2 (0.02 USD₮)",
+      "hash": "0x5f22b3018dc671c97c44f882794089b6cd42f14a82ce2cdff9315365ad720642",
+      "blockNumber": 84325759,
+      "attributionCodes": [
+        "altana",
+        "treasuryguard",
+        "celo_0c1065e6c683"
+      ],
+      "celoscanUrl": "https://celoscan.io/tx/0x5f22b3018dc671c97c44f882794089b6cd42f14a82ce2cdff9315365ad720642"
+    },
+    {
+      "step": "revokeSession",
+      "label": "1-Tx Emergency KeyStore Session Revocation",
+      "hash": "0x0c330f6120ff8de33085f0e0ebc1d152fc601174bf60b292b92c504d677e6007",
+      "blockNumber": 84325765,
+      "attributionCodes": [
+        "altana"
+      ],
+      "celoscanUrl": "https://celoscan.io/tx/0x0c330f6120ff8de33085f0e0ebc1d152fc601174bf60b292b92c504d677e6007"
+    },
+    {
+      "step": "usdtReturnSweep",
+      "label": "Treasury Settlement Sweep (0.1137 USD₮)",
+      "hash": "0xab8e77a1672afdcd746153acf31ab21bfce7a29ad7ea9a55f0fd694b8866192d",
+      "blockNumber": 84325775,
+      "attributionCodes": [
+        "celo_0c1065e6c683"
+      ],
+      "celoscanUrl": "https://celoscan.io/tx/0xab8e77a1672afdcd746153acf31ab21bfce7a29ad7ea9a55f0fd694b8866192d"
+    },
+    {
+      "step": "celoReturnSweep",
+      "label": "Unused Gas Refund (9.179 CELO)",
+      "hash": "0x89beee15a69b764b180f074453cb281981887bdca3acf7052915c78dbcef2e11",
+      "blockNumber": 84325777,
+      "attributionCodes": [
+        "celo_0c1065e6c683"
+      ],
+      "celoscanUrl": "https://celoscan.io/tx/0x89beee15a69b764b180f074453cb281981887bdca3acf7052915c78dbcef2e11"
+    }
+  ],
+  "guardrailRejections": [
+    {
+      "rule": "Daily USD₮ Spend Cap ($0.10/day)",
+      "attemptedAction": "Session transfer of 0.15 USD₮ (exceeds $0.10/day cap)",
+      "outcome": "BLOCKED_ONCHAIN",
+      "errorCode": "spend_limit_exceeded",
+      "reason": "ExceededSpendLimit(ExceededSpendLimit { token: 0x48065fbbe25f71c9282ddf5e1cd6d6a887483d5e })"
+    },
+    {
+      "rule": "Contract Allowlist (USD₮ + Textile Reactor Only)",
+      "attemptedAction": "Session call targeting non-allowlisted Celo USDC contract",
+      "outcome": "BLOCKED_ONCHAIN",
+      "errorCode": "call_not_permitted",
+      "reason": "UnauthorizedCall(UnauthorizedCall { keyHash: 0xadf55b8d2703a68abf3de9d55e5146e1ebab61841122dcecde98772211c02f04, target: 0xceba9300f2b948710d2653dd7b07f33a8b32118c, data: 0xa9059cbb00000000000000000000000045351cd73e5ba8a0ce1e3c395720316b53e2b51700000000000000000000000000000000000000000000000000000000000003e8 })"
+    },
+    {
+      "rule": "Monotonic Onchain Session Revocation",
+      "attemptedAction": "Session execute attempt after 1-tx revokeSession confirmed",
+      "outcome": "BLOCKED_ONCHAIN",
+      "errorCode": "unknown",
+      "reason": "key hash 0xadf55b8d2703a68abf3de9d55e5146e1ebab61841122dcecde98772211c02f04 is unknown"
+    }
+  ],
   "textileCorridorSwap": null,
   "activationRequirement": "Fund 0x5a2E5132001070A7dBce317b53c82f5a8193207F on Celo Mainnet with ~20 CELO (covers 2x KeyStore registration fee @ ~8.6 CELO each + gas) and >= 0.10 USD₮ (or >= 1.20 USD₮ with TEXTILE_API_KEY for live Textile FX swap), then run: npm run mainnet:run",
-  "updatedAt": "2026-12-02T21:27:30.000Z"
+  "updatedAt": "2026-12-02T15:48:55.522Z"
 }

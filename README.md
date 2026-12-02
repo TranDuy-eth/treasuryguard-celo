@@ -1,8 +1,10 @@
 # TreasuryGuard — Bounded-Authority Agentic Procurement on Celo Mainnet
 
 - **Live Production App:** https://treasuryguard-celo.vercel.app
-- **Demo Video (1080p Narrated Walkthrough):** https://github.com/TranDuy-eth/treasuryguard-celo/releases/download/v1.0.0/treasuryguard-demo.mp4
+- **Demo Video (1080p Narrated Walkthrough):** https://github.com/TranDuy-eth/treasuryguard-celo/releases/download/v1.1.0/treasuryguard-demo.mp4
 - **GitHub Repository:** https://github.com/TranDuy-eth/treasuryguard-celo
+- **ERC-8004 Identity (`#10213`):** https://8004scan.io/agents/celo/10213
+- **Altana KeyStore Explorer:** https://explorer.altana.network/account/0x5a2E5132001070A7dBce317b53c82f5a8193207F
 
 **TreasuryGuard** is an autonomous cross-border contractor treasury and SaaS procurement agent built for **Celo Mainnet (`42220`)**. It combines **Altana Smart Agentic Wallets** (onchain KeyStore session keys, contract allowlists, daily USD₮ spend caps, ERC-8004 agent identity, and 1-tx global session revocation), **Textile FX** instant local-stablecoin corridors (`cNGN`, `wBRL`, `wARS`, `IDRX`, `wMXN`, `wCOP`), **ERC-8021** attribution tagging (`celo_0c1065e6c683`), and **x402** pay-per-request verification.
 
@@ -47,11 +49,27 @@ Human Ops Lead (Admin Signer)
 | Altana Agent Smart Wallet | [`0x5a2E5132001070A7dBce317b53c82f5a8193207F`](https://celoscan.io/address/0x5a2E5132001070A7dBce317b53c82f5a8193207F) |
 | Contractor / Payout Wallet | [`0x45351CD73e5ba8a0Ce1e3C395720316b53E2B517`](https://celoscan.io/address/0x45351CD73e5ba8a0Ce1e3C395720316b53E2B517) |
 | Loops Attribution Tag (ERC-8021) | `celo_0c1065e6c683` (`["altana", "treasuryguard", "celo_0c1065e6c683"]`) |
+| ERC-8004 Agent Identity (`#10213`) | [`0x6263382bef64d0a49a309b220b4aee0889540c508b271f7d38387b5cd1548202`](https://celoscan.io/tx/0x6263382bef64d0a49a309b220b4aee0889540c508b271f7d38387b5cd1548202) · [8004scan](https://8004scan.io/agents/celo/10213) |
 | Altana KeyStore | `0x83b30935f36d6ccf9B1ec3b5E47F2866b97cd27c` |
 | Altana KeyStoreController | `0x47bA5fc2A5b0CcB24BA3fAC9D4B59400eE9fd1D6` |
 | ERC-8004 Identity Registry | `0x8004A169FB4a3325136EB29fA0ceB6D2e539a432` |
 | Textile FX LimitOrderReactor | `0xa9AA0a64769cBed4d3B1Ceb4Df01CdE915C235b3` |
 | Celo Native USD₮ (6 decimals) | `0x48065fbBE25f71C9282ddf5e1cD6D6A887483D5e` |
+
+## Verified Celo Mainnet Lifecycle Transactions (Executed Dec 2, 2026)
+
+| Step | Celo Mainnet Tx Hash | ERC-8021 Codes | Block |
+|---|---|---|---|
+| Tagged Uniswap V3 Swap (`3 CELO → 0.1737 USD₮`) | [`0xb9cfb7a6...4c0f2b4`](https://celoscan.io/tx/0xb9cfb7a6fa6c89b8459c7f4ec2a337fe743266ecf6f6f3373400c0d634c0f2b4) | `celo_0c1065e6c683` | `84325252` |
+| Altana KeyStore + Scoped Session Key Grant (`$0.10/day`, allowlist, 24h TTL) | [`0x43c3c326...24fd3d55`](https://celoscan.io/tx/0x43c3c3262fe9d27912efc65ee1a696403279d45bd0018312c2c4774d24fd3d55) | `altana` | `84325719` |
+| ERC-8004 Agent Identity Mint (`agentId = 10213`) | [`0x6263382b...1548202`](https://celoscan.io/tx/0x6263382bef64d0a49a309b220b4aee0889540c508b271f7d38387b5cd1548202) | `altana` | `84325739` |
+| Session Agent Micro-Payout #1 (`0.03 USD₮`) | [`0xf18a23f0...949e366d`](https://celoscan.io/tx/0xf18a23f0a14db9603c7c3251276b7248bbfc5e646364b14d72e177ef949e366d) | `altana`, `treasuryguard`, `celo_0c1065e6c683` | `84325746` |
+| Session Agent Micro-Payout #2 (`0.02 USD₮`) | [`0x5f22b301...d720642`](https://celoscan.io/tx/0x5f22b3018dc671c97c44f882794089b6cd42f14a82ce2cdff9315365ad720642) | `altana`, `treasuryguard`, `celo_0c1065e6c683` | `84325759` |
+| 1-Tx Emergency KeyStore `revokeSession` | [`0x0c330f61...677e6007`](https://celoscan.io/tx/0x0c330f6120ff8de33085f0e0ebc1d152fc601174bf60b292b92c504d677e6007) | `altana` | `84325765` |
+| Tagged Treasury Sweep (`0.1137 USD₮`) | [`0xab8e77a1...8866192d`](https://celoscan.io/tx/0xab8e77a1672afdcd746153acf31ab21bfce7a29ad7ea9a55f0fd694b8866192d) | `celo_0c1065e6c683` | `84325775` |
+| Tagged Gas Refund (`9.179 CELO`) | [`0x89beee15...bcef2e11`](https://celoscan.io/tx/0x89beee15a69b764b180f074453cb281981887bdca3acf7052915c78dbcef2e11) | `celo_0c1065e6c683` | `84325777` |
+
+All three onchain guardrail blocks (`ExceededSpendLimit`, `UnauthorizedCall`, and post-revoke `key hash ... is unknown`) are archived verbatim in [`data/mainnet-proofs.json`](data/mainnet-proofs.json).
 
 ---
 

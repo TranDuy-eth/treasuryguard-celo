@@ -107,9 +107,13 @@ export default function DashboardClient({
   const [amountInput, setAmountInput] = useState<string>('25');
   const [corridorLoading, setCorridorLoading] = useState(false);
 
-  const [txInput, setTxInput] = useState<string>(
-    initialProofs.transactions[0]?.hash || '',
-  );
+  const preferredDefaultTx =
+    initialProofs.transactions.find((t) =>
+      t.attributionCodes.includes(initialTelemetry.attribution.loopsCode),
+    )?.hash ||
+    initialProofs.transactions[0]?.hash ||
+    '';
+  const [txInput, setTxInput] = useState<string>(preferredDefaultTx);
   const [verifyingTx, setVerifyingTx] = useState(false);
   const [verifyError, setVerifyError] = useState<string | null>(null);
   const [verifyResult, setVerifyResult] = useState<VerificationResponse | null>(null);
@@ -373,9 +377,20 @@ export default function DashboardClient({
               </div>
               <div className="mt-1 flex items-center justify-between text-xs">
                 <span className="text-slate-400">ERC-8004 NFT</span>
-                <span className="font-mono text-slate-200">
-                  {telemetry.altanaWallet.erc8004IdentityCount} registered
-                </span>
+                {proofs.erc8004.agentId && proofs.erc8004.scanUrl ? (
+                  <a
+                    href={proofs.erc8004.scanUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 font-mono font-semibold text-[#FCFF52] hover:underline"
+                  >
+                    Agent #{proofs.erc8004.agentId} <ExternalLink className="h-3 w-3" />
+                  </a>
+                ) : (
+                  <span className="font-mono text-slate-200">
+                    {telemetry.altanaWallet.erc8004IdentityCount} registered
+                  </span>
+                )}
               </div>
             </div>
 
@@ -712,6 +727,16 @@ export default function DashboardClient({
               </h3>
             </div>
             <div className="flex items-center gap-2 text-xs">
+              {proofs.erc8004.scanUrl && (
+                <a
+                  href={proofs.erc8004.scanUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 rounded-lg border border-[#FCFF52]/40 bg-[#FCFF52]/10 px-3 py-1.5 font-medium text-[#FCFF52] hover:bg-[#FCFF52]/20"
+                >
+                  8004scan #{proofs.erc8004.agentId} <ExternalLink className="h-3 w-3" />
+                </a>
+              )}
               <a
                 href={telemetry.altanaWallet.altanaExplorerUrl}
                 target="_blank"
@@ -725,41 +750,71 @@ export default function DashboardClient({
           </div>
 
           {proofs.transactions.length > 0 ? (
-            <div className="mt-4 grid gap-3 md:grid-cols-2">
-              {proofs.transactions.map((t) => (
-                <div
-                  key={t.hash}
-                  className="rounded-xl border border-emerald-950 bg-[#090F0D] p-3 text-xs"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="inline-flex items-center gap-1.5 font-semibold text-white">
-                      <CheckCircle2 className="h-4 w-4 text-[#35D07F]" />
-                      {t.label}
-                    </span>
-                    <a
-                      href={t.celoscanUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-[#FCFF52] hover:underline"
-                    >
-                      Celoscan
-                    </a>
-                  </div>
-                  <div className="mt-1 font-mono text-[11px] text-slate-400">
-                    {t.hash} · Block #{t.blockNumber}
-                  </div>
-                  <div className="mt-1.5 flex flex-wrap gap-1">
-                    {t.attributionCodes.map((c) => (
-                      <span
-                        key={c}
-                        className="rounded bg-emerald-900/50 px-1.5 py-0.5 font-mono text-[10px] text-emerald-200"
-                      >
-                        {c}
+            <div className="mt-4 space-y-4">
+              <div className="grid gap-3 md:grid-cols-2">
+                {proofs.transactions.map((t) => (
+                  <div
+                    key={t.hash}
+                    className="rounded-xl border border-emerald-950 bg-[#090F0D] p-3 text-xs"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 font-semibold text-white">
+                        <CheckCircle2 className="h-4 w-4 shrink-0 text-[#35D07F]" />
+                        {t.label}
                       </span>
+                      <a
+                        href={t.celoscanUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="shrink-0 text-[#FCFF52] hover:underline"
+                      >
+                        Celoscan
+                      </a>
+                    </div>
+                    <div className="mt-1 truncate font-mono text-[11px] text-slate-400">
+                      {t.hash} · Block #{t.blockNumber.toLocaleString()}
+                    </div>
+                    <div className="mt-1.5 flex flex-wrap gap-1">
+                      {t.attributionCodes.map((c) => (
+                        <span
+                          key={c}
+                          className="rounded bg-emerald-900/50 px-1.5 py-0.5 font-mono text-[10px] text-emerald-200"
+                        >
+                          {c}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {proofs.guardrailRejections.length > 0 && (
+                <div className="space-y-2">
+                  <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-rose-300">
+                    <ShieldAlert className="h-4 w-4" />
+                    Onchain Guardrail & Kill-Switch Rejection Proofs ({proofs.guardrailRejections.length})
+                  </div>
+                  <div className="grid gap-3 md:grid-cols-3">
+                    {proofs.guardrailRejections.map((g) => (
+                      <div
+                        key={g.rule}
+                        className="rounded-xl border border-rose-900/50 bg-rose-950/15 p-3 text-xs"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-semibold text-rose-200">{g.rule}</span>
+                          <span className="rounded bg-rose-500/20 px-1.5 py-0.5 font-mono text-[10px] text-rose-300">
+                            {g.errorCode}
+                          </span>
+                        </div>
+                        <div className="mt-1 text-[11px] text-slate-300">{g.attemptedAction}</div>
+                        <div className="mt-1.5 break-all font-mono text-[10px] text-slate-400">
+                          {g.reason}
+                        </div>
+                      </div>
                     ))}
                   </div>
                 </div>
-              ))}
+              )}
             </div>
           ) : (
             <div className="mt-4 grid gap-4 md:grid-cols-2">
