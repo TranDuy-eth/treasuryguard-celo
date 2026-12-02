@@ -1,5 +1,9 @@
 # TreasuryGuard — Bounded-Authority Agentic Procurement on Celo Mainnet
 
+- **Live Production App:** https://treasuryguard-celo.vercel.app
+- **Demo Video (1080p Narrated Walkthrough):** https://github.com/TranDuy-eth/treasuryguard-celo/releases/download/v1.0.0/treasuryguard-demo.mp4
+- **GitHub Repository:** https://github.com/TranDuy-eth/treasuryguard-celo
+
 **TreasuryGuard** is an autonomous cross-border contractor treasury and SaaS procurement agent built for **Celo Mainnet (`42220`)**. It combines **Altana Smart Agentic Wallets** (onchain KeyStore session keys, contract allowlists, daily USD₮ spend caps, ERC-8004 agent identity, and 1-tx global session revocation), **Textile FX** instant local-stablecoin corridors (`cNGN`, `wBRL`, `wARS`, `IDRX`, `wMXN`, `wCOP`), **ERC-8021** attribution tagging (`celo_0c1065e6c683`), and **x402** pay-per-request verification.
 
 ---
