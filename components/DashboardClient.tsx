@@ -499,6 +499,9 @@ export default function DashboardClient({
                     </div>
                     <div className="mt-0.5 text-[11px] text-slate-400">
                       2 bps fee: ${activeCorridor.takerFeeUsdt} USD₮
+                      {activeCorridor.rfqPreviewAvailableUsdt !== null
+                        ? ` · RFQ depth $${activeCorridor.rfqPreviewAvailableUsdt}`
+                        : ''}
                     </div>
                   </div>
                   <div className="rounded-xl border border-emerald-950 bg-[#090F0D] p-3">
@@ -507,10 +510,82 @@ export default function DashboardClient({
                       +${activeCorridor.estimatedSavingsUsdt} USD
                     </div>
                     <div className="mt-0.5 text-[11px] text-slate-400">
-                      Instant single-tx settlement
+                      {activeCorridor.rateSource === 'live_textile_rfq_preview'
+                        ? 'Live v2 RFQ preview'
+                        : 'Instant single-tx settlement'}
                     </div>
                   </div>
                 </div>
+
+                {proofs.textileCorridorSwap ? (
+                  <div className="rounded-xl border border-[#35D07F]/40 bg-[#35D07F]/10 p-3.5 text-xs">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 font-semibold text-[#35D07F]">
+                        <CheckCircle2 className="h-4 w-4" />
+                        Verified Onchain Textile FX Corridor Settlement ({proofs.textileCorridorSwap.corridor})
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          runTxVerification({
+                            hash: proofs.textileCorridorSwap?.swapTxHash,
+                          })
+                        }
+                        className="rounded-lg border border-[#35D07F]/50 bg-[#090F0D] px-2.5 py-1 text-[11px] font-medium text-[#35D07F] hover:bg-[#35D07F]/20"
+                      >
+                        Load Swap Tx into Verifier
+                      </button>
+                    </div>
+                    <div className="mt-2 grid gap-2 sm:grid-cols-2">
+                      <div className="rounded-lg border border-emerald-950 bg-[#090F0D] p-2.5">
+                        <div className="text-[11px] text-slate-400">Settled Conversion</div>
+                        <div className="mt-0.5 font-mono font-semibold text-white">
+                          {proofs.textileCorridorSwap.sellAmountUsdt} →{' '}
+                          <span className="text-[#FCFF52]">
+                            {proofs.textileCorridorSwap.buyAmountLocal}
+                          </span>
+                        </div>
+                        <a
+                          href={`https://celoscan.io/tx/${proofs.textileCorridorSwap.swapTxHash}`}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="mt-1 inline-flex items-center gap-1 font-mono text-[11px] text-emerald-300 hover:underline"
+                        >
+                          Swap {shortAddr(proofs.textileCorridorSwap.swapTxHash)}{' '}
+                          <ExternalLink className="h-3 w-3" />
+                        </a>
+                      </div>
+                      <div className="rounded-lg border border-emerald-950 bg-[#090F0D] p-2.5">
+                        <div className="text-[11px] text-slate-400">
+                          External Contractor Payout
+                        </div>
+                        <div className="mt-0.5 font-mono text-emerald-200">
+                          {proofs.textileCorridorSwap.recipientAddress
+                            ? shortAddr(proofs.textileCorridorSwap.recipientAddress)
+                            : 'External Recipient'}
+                        </div>
+                        <a
+                          href={`https://celoscan.io/tx/${proofs.textileCorridorSwap.payoutTxHash}`}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="mt-1 inline-flex items-center gap-1 font-mono text-[11px] text-[#FCFF52] hover:underline"
+                        >
+                          Payout {shortAddr(proofs.textileCorridorSwap.payoutTxHash)}{' '}
+                          <ExternalLink className="h-3 w-3" />
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-900/60 bg-[#090F0D] px-3 py-2 text-xs">
+                    <span className="text-slate-300">
+                      Live v2 RFQ Preview Active · Runner ready (<code className="text-[#35D07F]">npm run corridor:run</code>)
+                    </span>
+                    <span className="font-mono text-[11px] text-amber-300">
+                      Awaiting ≥1.05 USD₮ corridor settlement
+                    </span>
+                  </div>
+                )}
 
                 <div className="rounded-xl border border-emerald-950 bg-[#090F0D] p-3 text-xs">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-slate-400">

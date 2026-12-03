@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "mainnet:run": "tsx scripts/run-mainnet-flow.mts"
+    "mainnet:run": "tsx scripts/run-mainnet-flow.mts",
+    "corridor:run": "tsx scripts/run-textile-corridor.mts"
   },
   "dependencies": {
     "@altananetwork/sdk": "^1.2.0",

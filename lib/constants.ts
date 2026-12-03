@@ -71,7 +71,7 @@ export const TOKENS = {
     name: 'Indonesian Rupiah Stablecoin',
     region: 'Indonesia',
     currency: 'IDR',
-    tickerId: 'USDT_IDRX',
+    tickerId: 'USDT_IDR',
     address: '0x18Bc5bcC660cf2B9cE3cd51a404aFe1a0cBD3C22' as `0x${string}`,
     decimals: 2,
   },

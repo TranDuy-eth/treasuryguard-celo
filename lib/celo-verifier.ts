@@ -105,6 +105,11 @@ export interface MainnetProofsData {
     buyAmountLocal: string;
     swapTxHash: string;
     payoutTxHash: string;
+    recipientAddress?: string;
+    swapBlockNumber?: number;
+    payoutBlockNumber?: number;
+    rfqId?: string;
+    attributionVerified?: boolean;
   } | null;
   activationRequirement: string;
   updatedAt: string;
