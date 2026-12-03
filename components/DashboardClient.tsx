@@ -101,13 +101,18 @@ export default function DashboardClient({
   const [telemetry, setTelemetry] = useState<TelemetrySnapshot>(initialTelemetry);
   const [proofs, setProofs] = useState<MainnetProofsData>(initialProofs);
   const [corridors, setCorridors] = useState(initialCorridors.corridors);
+  const executedCorridorSymbol = initialProofs.textileCorridorSwap?.corridor
+    ?.split('->')
+    .pop()
+    ?.trim();
   const [selectedSymbol, setSelectedSymbol] = useState<string>(
-    initialCorridors.corridors[0]?.symbol || 'cNGN',
+    executedCorridorSymbol || initialCorridors.corridors[0]?.symbol || 'cNGN',
   );
   const [amountInput, setAmountInput] = useState<string>('25');
   const [corridorLoading, setCorridorLoading] = useState(false);
 
   const preferredDefaultTx =
+    initialProofs.textileCorridorSwap?.swapTxHash ||
     initialProofs.transactions.find((t) =>
       t.attributionCodes.includes(initialTelemetry.attribution.loopsCode),
     )?.hash ||

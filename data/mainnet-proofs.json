@@ -105,6 +105,36 @@
         "celo_0c1065e6c683"
       ],
       "celoscanUrl": "https://celoscan.io/tx/0x89beee15a69b764b180f074453cb281981887bdca3acf7052915c78dbcef2e11"
+    },
+    {
+      "step": "textileCorridorSwap",
+      "label": "Textile FX Corridor Swap (1.05 USD₮ -> 19,392.09 IDRX)",
+      "hash": "0xd53613f2bab819298bff3f1c6bb2acb26030b65f1a52caf35ae1c0d624e391b8",
+      "blockNumber": 84408888,
+      "attributionCodes": [
+        "celo_0c1065e6c683"
+      ],
+      "celoscanUrl": "https://celoscan.io/tx/0xd53613f2bab819298bff3f1c6bb2acb26030b65f1a52caf35ae1c0d624e391b8"
+    },
+    {
+      "step": "externalCorridorPayout",
+      "label": "External Contractor Payout (19,392.09 IDRX -> 0x582f...2669)",
+      "hash": "0x968d723e5f1a877971663cfa83a690c694719d3be7636b4bafa6fefb2bc8a426",
+      "blockNumber": 84408895,
+      "attributionCodes": [
+        "celo_0c1065e6c683"
+      ],
+      "celoscanUrl": "https://celoscan.io/tx/0x968d723e5f1a877971663cfa83a690c694719d3be7636b4bafa6fefb2bc8a426"
+    },
+    {
+      "step": "corridorSurplusRefund",
+      "label": "Surplus Treasury Refund (3.9000 USD₮ -> 0x4535...B517)",
+      "hash": "0x3f7b1187695e178d0252c5e62f148862255751254321b2715b58507641f33f37",
+      "blockNumber": 84408900,
+      "attributionCodes": [
+        "celo_0c1065e6c683"
+      ],
+      "celoscanUrl": "https://celoscan.io/tx/0x3f7b1187695e178d0252c5e62f148862255751254321b2715b58507641f33f37"
     }
   ],
   "guardrailRejections": [
@@ -130,7 +160,18 @@
       "reason": "key hash 0xadf55b8d2703a68abf3de9d55e5146e1ebab61841122dcecde98772211c02f04 is unknown"
     }
   ],
-  "textileCorridorSwap": null,
+  "textileCorridorSwap": {
+    "corridor": "USD₮ -> IDRX",
+    "sellAmountUsdt": "1.05 USD₮",
+    "buyAmountLocal": "19,392.09 IDRX",
+    "swapTxHash": "0xd53613f2bab819298bff3f1c6bb2acb26030b65f1a52caf35ae1c0d624e391b8",
+    "payoutTxHash": "0x968d723e5f1a877971663cfa83a690c694719d3be7636b4bafa6fefb2bc8a426",
+    "recipientAddress": "0x582f911eB9AEdC5D4daC268bDF536e12566C2669",
+    "swapBlockNumber": 84408888,
+    "payoutBlockNumber": 84408895,
+    "rfqId": "rfq_2jBlbwVjk7PRMODt",
+    "attributionVerified": true
+  },
   "activationRequirement": "Fund 0x5a2E5132001070A7dBce317b53c82f5a8193207F on Celo Mainnet with ~20 CELO (covers 2x KeyStore registration fee @ ~8.6 CELO each + gas) and >= 0.10 USD₮ (or >= 1.20 USD₮ with TEXTILE_API_KEY for live Textile FX swap), then run: npm run mainnet:run",
-  "updatedAt": "2026-12-02T15:48:55.522Z"
+  "updatedAt": "2026-12-03T14:54:18.808Z"
 }

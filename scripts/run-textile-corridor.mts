@@ -512,6 +512,41 @@ async function main() {
     decodeCodes(publicClient, payoutTxHash, [loopsCode]),
   ]);
 
+  // Refund unused surplus USD₮ (keeping 0.01 USD₮ dust) back to user's primary wallet (0x4535...B517)
+  let refundTxHash: Hex | null = null;
+  let refundBlockNumber: number | null = null;
+  let refundAmountDisplay: string | null = null;
+  let refundCodes: string[] = [];
+
+  await new Promise((r) => setTimeout(r, 1500));
+  const remUsdtRaw = await publicClient.readContract({
+    address: TOKENS.USDT.address,
+    abi: erc20Abi,
+    functionName: 'balanceOf',
+    args: [account.address],
+  });
+
+  if (remUsdtRaw > 20_000n) {
+    const refundAmount = remUsdtRaw - 10_000n;
+    refundAmountDisplay = `${Number(formatUnits(refundAmount, TOKENS.USDT.decimals)).toFixed(4)} USD₮`;
+    console.log(
+      `Refunding unused surplus ${refundAmountDisplay} back to primary wallet ${PAYOUT_WALLET_ADDRESS} (tagged ${loopsCode})...`,
+    );
+    refundTxHash = await taggedWalletClient.writeContract({
+      address: TOKENS.USDT.address,
+      abi: erc20Abi,
+      functionName: 'transfer',
+      args: [PAYOUT_WALLET_ADDRESS, refundAmount],
+    });
+    const refundReceipt = await publicClient.waitForTransactionReceipt({ hash: refundTxHash });
+    if (refundReceipt.status !== 'success') {
+      throw new Error(`Surplus USD₮ refund reverted onchain: ${refundTxHash}`);
+    }
+    refundBlockNumber = Number(refundReceipt.blockNumber);
+    refundCodes = await decodeCodes(publicClient, refundTxHash, [loopsCode]);
+    console.log('Surplus refund confirmed:', refundTxHash, 'block:', refundBlockNumber);
+  }
+
   const proofsPath = path.resolve(process.cwd(), 'data', 'mainnet-proofs.json');
   const existing = JSON.parse(fs.readFileSync(proofsPath, 'utf8'));
   const existingTxs: Array<Record<string, unknown>> = Array.isArray(existing.transactions)
@@ -522,8 +557,10 @@ async function main() {
     (t) =>
       t.hash !== swapTxHash &&
       t.hash !== payoutTxHash &&
+      t.hash !== refundTxHash &&
       t.step !== 'textileCorridorSwap' &&
-      t.step !== 'externalCorridorPayout',
+      t.step !== 'externalCorridorPayout' &&
+      t.step !== 'corridorSurplusRefund',
   );
 
   const sellDisplay = `${Number(
@@ -549,6 +586,17 @@ async function main() {
       celoscanUrl: `https://celoscan.io/tx/${payoutTxHash}`,
     },
   );
+
+  if (refundTxHash && refundBlockNumber !== null && refundAmountDisplay) {
+    filteredTxs.push({
+      step: 'corridorSurplusRefund',
+      label: `Surplus Treasury Refund (${refundAmountDisplay} -> ${PAYOUT_WALLET_ADDRESS.slice(0, 6)}...${PAYOUT_WALLET_ADDRESS.slice(-4)})`,
+      hash: refundTxHash,
+      blockNumber: refundBlockNumber,
+      attributionCodes: refundCodes,
+      celoscanUrl: `https://celoscan.io/tx/${refundTxHash}`,
+    });
+  }
 
   const updatedProofs = {
     ...existing,
@@ -583,6 +631,9 @@ async function main() {
         swapCodes,
         payoutTxHash,
         payoutCodes,
+        refundTxHash,
+        refundAmountDisplay,
+        refundCodes,
       },
       null,
       2,
