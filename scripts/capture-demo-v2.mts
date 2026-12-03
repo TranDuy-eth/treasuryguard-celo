@@ -68,7 +68,11 @@ async function main() {
 
     page.on('console', (msg) => {
       if (msg.type() === 'error') {
-        consoleErrors.push(msg.text());
+        const text = msg.text();
+        // Browser logs HTTP 402 as a resource error when testing intentional x402 challenges
+        if (!text.includes('status of 402')) {
+          consoleErrors.push(text);
+        }
       }
     });
     page.on('pageerror', (err) => {
