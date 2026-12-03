@@ -2,27 +2,22 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  color-scheme: dark;
-}
-
-body {
-  background-color: #070b0a;
-  color: #f4f7f5;
-  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  -webkit-font-smoothing: antialiased;
+@layer utilities {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
 }
 
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0a100e;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1f2e28;
-  border-radius: 4px;
+  background: rgba(15, 31, 24, 0.22);
+  border-radius: 9999px;
 }

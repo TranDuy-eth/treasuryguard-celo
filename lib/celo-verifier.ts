@@ -263,6 +263,7 @@ export async function verifyTxOnchain(hash: Hex) {
     receiptStatus: receipt?.status ?? 'pending',
     gasUsed: receipt?.gasUsed ? receipt.gasUsed.toString() : null,
     inputLengthBytes: (tx.input.length - 2) / 2,
+    tailHex: tx.input.length > 74 ? `0x...${tx.input.slice(-72)}` : tx.input,
     attribution: {
       verifiedByOrchestratorOrEntryPoint: verified,
       directSuffix: directParsed,

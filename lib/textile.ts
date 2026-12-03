@@ -1,4 +1,4 @@
-import { formatUnits, parseUnits } from 'viem';
+import { formatUnits, parseUnits, type Hex } from 'viem';
 import { toDataSuffix } from '@celo/attribution-tags';
 import {
   CELO_CHAIN_ID,
@@ -222,4 +222,20 @@ export async function getCorridorQuotes(amountUsdt = 25): Promise<{
     takerFeeBps,
     corridors,
   };
+}
+
+/**
+ * Appends an ERC-8021 attribution tag suffix idempotently onto raw swap calldata.
+ * Prevents duplicate trailing suffixes so onchain indexers decode the intended tag.
+ */
+export function appendLoopsAttributionSuffix(
+  calldata: Hex,
+  code: string = LOOPS_ATTRIBUTION_CODE,
+): Hex {
+  const suffix = toDataSuffix(code);
+  const suffixBody = suffix.slice(2).toLowerCase();
+  if (calldata.toLowerCase().endsWith(suffixBody)) {
+    return calldata;
+  }
+  return `${calldata}${suffix.slice(2)}` as Hex;
 }
