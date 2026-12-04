@@ -719,7 +719,7 @@ export default function DashboardClient({
                       TreasuryGuard
                     </span>
                     <span className="rounded bg-[#FCFF52]/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#FCFF52]">
-                      v2.0
+                      v3.0
                     </span>
                   </div>
                   <div className="text-[11px] text-emerald-300/80">
@@ -808,6 +808,22 @@ export default function DashboardClient({
 
           {/* Sidebar Footer Proof Links */}
           <div className="mt-6 space-y-2 border-t border-emerald-900/60 pt-4 text-xs">
+            <a
+              href="/proof"
+              className="flex items-center justify-between rounded-lg bg-[#FCFF52] px-3 py-2 font-semibold text-[#0B1913] transition hover:bg-[#F3F64A]"
+            >
+              <span>Judge Proof Sheet (/proof)</span>
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+            <a
+              href="https://www.karmahq.org/project/treasuryguard-celo"
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center justify-between rounded-lg bg-[#0F231B] px-3 py-2 text-slate-300 transition hover:bg-[#143024] hover:text-white"
+            >
+              <span>KarmaGAP Profile</span>
+              <ExternalLink className="h-3.5 w-3.5 text-emerald-400" />
+            </a>
             <a
               href={proofs.erc8004.scanUrl || 'https://8004scan.io/agents/celo/10213'}
               target="_blank"

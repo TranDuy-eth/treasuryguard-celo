@@ -1,5 +1,14 @@
 # TreasuryGuard v3.0 — Open-Source Celo Agent FX & Treasury Guardrail Infrastructure
 
+[![CI](https://github.com/TranDuy-eth/treasuryguard-celo/actions/workflows/ci.yml/badge.svg)](https://github.com/TranDuy-eth/treasuryguard-celo/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Network](https://img.shields.io/badge/network-Celo%20mainnet%20(42220)-FCFF52)
+![ERC-8004](https://img.shields.io/badge/ERC--8004-%2310213-35D07F)
+
+**For judges:** [Judge guide (`JUDGES.md`)](JUDGES.md) · [Interactive proof sheet (`/proof`)](https://treasuryguard-celo.vercel.app/proof) · [KarmaGAP profile](https://www.karmahq.org/project/treasuryguard-celo)
+
+> **Build window:** this repository's first commit is dated 2026-12-02. The Textile FX corridor swap was made on 2026-12-03 and the v3.0 SDK, MCP server and Self Agent ID verifier were added on 2026-12-04.
+
 - **License:** MIT ([`LICENSE`](LICENSE))
 - **Live Production App:** https://treasuryguard-celo.vercel.app
 - **Hosted Streamable-HTTP MCP Server:** `https://treasuryguard-celo.vercel.app/api/mcp`
@@ -68,7 +77,7 @@ Ops Lead (Minh Nguyen)
 
 ---
 
-## Verified Celo Mainnet Transactions (Chain `42220` · 11 Confirmed Txs)
+## Verified Celo Mainnet Transactions (Chain `42220` · 12 Confirmed Txs)
 
 | Step | Celo Mainnet Tx Hash | ERC-8021 Codes | Block |
 |---|---|---|---|
@@ -83,6 +92,7 @@ Ops Lead (Minh Nguyen)
 | Textile FX Corridor Swap (`1.05 USD₮ → 19,392.09 IDRX`) | [`0xd53613f2...4e391b8`](https://celoscan.io/tx/0xd53613f2bab819298bff3f1c6bb2acb26030b65f1a52caf35ae1c0d624e391b8) | `celo_0c1065e6c683` | `84408888` |
 | External Contractor Payout (`19,392.09 IDRX → 0x582f...2669`) | [`0x968d723e...2bc8a426`](https://celoscan.io/tx/0x968d723e5f1a877971663cfa83a690c694719d3be7636b4bafa6fefb2bc8a426) | `celo_0c1065e6c683` | `84408895` |
 | Surplus Treasury Refund (`3.9000 USD₮ → 0x4535...B517`) | [`0x3f7b1187...41f33f37`](https://celoscan.io/tx/0x3f7b1187695e178d0252c5e62f148862255751254321b2715b58507641f33f37) | `celo_0c1065e6c683` | `84408900` |
+| KarmaGAP On-Chain Project Attestation (EAS UID `0x494f46dc...f29f`) | [`0x8ca58b85...b497b506`](https://celoscan.io/tx/0x8ca58b85941b2612f00b1c542b75313676f9a603d3e8c29ff058efb5b497b506) | `karmagap-eas` | `84481812` |
 
 All three real onchain KeyStore guardrail blocks (`ExceededSpendLimit`, `UnauthorizedCall`, and post-revoke `key hash ... is unknown`) are archived verbatim in [`data/mainnet-proofs.json`](data/mainnet-proofs.json).
 

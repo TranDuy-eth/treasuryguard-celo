@@ -12,6 +12,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
+    "typecheck": "tsc --noEmit",
     "test": "tsx --test tests/treasuryguard.test.mts",
     "mainnet:run": "tsx scripts/run-mainnet-flow.mts",
     "corridor:run": "tsx scripts/run-textile-corridor.mts"

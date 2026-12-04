@@ -135,6 +135,16 @@
         "celo_0c1065e6c683"
       ],
       "celoscanUrl": "https://celoscan.io/tx/0x3f7b1187695e178d0252c5e62f148862255751254321b2715b58507641f33f37"
+    },
+    {
+      "step": "karmaGapAttestation",
+      "label": "KarmaGAP On-Chain Project Attestation (EAS UID 0x494f46dc...f29f)",
+      "hash": "0x8ca58b85941b2612f00b1c542b75313676f9a603d3e8c29ff058efb5b497b506",
+      "blockNumber": 84481812,
+      "attributionCodes": [
+        "karmagap-eas"
+      ],
+      "celoscanUrl": "https://celoscan.io/tx/0x8ca58b85941b2612f00b1c542b75313676f9a603d3e8c29ff058efb5b497b506"
     }
   ],
   "guardrailRejections": [
