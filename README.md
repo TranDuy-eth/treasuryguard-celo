@@ -1,13 +1,35 @@
-# TreasuryGuard v2.0 — Bounded-Authority Agentic Treasury Workbench on Celo Mainnet
+# TreasuryGuard v3.0 — Open-Source Celo Agent FX & Treasury Guardrail Infrastructure
 
+- **License:** MIT ([`LICENSE`](LICENSE))
 - **Live Production App:** https://treasuryguard-celo.vercel.app
-- **Demo Video (v2.0 Dual-Track Walkthrough):** https://github.com/TranDuy-eth/treasuryguard-celo/releases/download/v2.0.0/treasuryguard-demo-v2.mp4
+- **Hosted Streamable-HTTP MCP Server:** `https://treasuryguard-celo.vercel.app/api/mcp`
+- **Composable TypeScript SDK:** [`sdk/index.ts`](sdk/index.ts) (`TreasuryGuardClient`) & [`lib/self-agent-id.ts`](lib/self-agent-id.ts)
+- **Demo Video (Dual-Track Walkthrough):** https://github.com/TranDuy-eth/treasuryguard-celo/releases/download/v2.0.0/treasuryguard-demo-v2.mp4
 - **GitHub Repository:** https://github.com/TranDuy-eth/treasuryguard-celo
 - **ERC-8004 Discovery Card:** https://treasuryguard-celo.vercel.app/.well-known/agent.json
 - **ERC-8004 Identity (`#10213`):** https://8004scan.io/agents/celo/10213
 - **Altana Smart Wallet Explorer:** https://explorer.altana.network/account/0x5a2E5132001070A7dBce317b53c82f5a8193207F
 
-**TreasuryGuard v2.0** is a bounded-authority AI treasury & cross-border contractor payroll workbench built on **Celo Mainnet (`42220`)** competing in both **Stablecoin Corridors (`Textile FX`)** and **Smart Agentic Wallets (`Altana`)**.
+## TreasuryGuard v3.0: Composable Infrastructure for Celo AI Agents
+
+TreasuryGuard v3.0 packages Celo Mainnet local-stablecoin FX execution and non-custodial session guardrails into drop-in infrastructure that any Celo agent (`AbaPay`, `Celina`, `Aigora`, `Altana` session wallets, `MiniPay` agents) can integrate in 5 lines of code:
+
+1. **MIT TypeScript SDK (`sdk/index.ts`):** `TreasuryGuardClient` exposes `getCorridorQuote`, `evaluateSpendPolicy`, `parseContractorInvoice`, `tagCalldataWithErc8021`, `getX402Challenge`, and `verifyAgentIdentity`.
+2. **Streamable-HTTP MCP Server (`POST /api/mcp`):** Zero-key JSON-RPC `2.0` Model Context Protocol endpoint (`initialize`, `tools/list`, `tools/call`) exposing 6 agent treasury/FX/identity tools over CORS.
+3. **Self Agent ID + ERC-8004 Policy Gate (`lib/self-agent-id.ts`):** Tiered sybil-resistance check pairing Celo Mainnet ERC-8004 registration (`#10213`) with `@selfxyz/agent-sdk` proof-of-human verification headers (`x-self-agent-*`).
+
+```ts
+import { TreasuryGuardClient } from 'treasuryguard-celo';
+
+const guard = new TreasuryGuardClient();
+const identity = guard.verifyAgentIdentity({ agentId: '10213', walletAddress: '0x5a2E5132001070A7dBce317b53c82f5a8193207F' });
+const verdict = guard.evaluateSpendPolicy({ amountUsdt: 25, dailyCapUsdt: identity.allowedMaxDailyUsdt, recipientAddress: '0x582f911eB9AEdC5D4daC268bDF536e12566C2669' });
+const quote = await guard.getCorridorQuote('IDRX', 25);
+```
+
+---
+
+### TreasuryGuard Core Workbench Overview (v2.0 → v3.0)
 
 ---
 

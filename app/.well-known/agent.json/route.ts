@@ -19,13 +19,34 @@ export async function GET() {
 
   const card = {
     schema: 'erc8004-agent-card/v1',
-    name: 'TreasuryGuard',
-    version: '2.0.0',
+    name: 'TreasuryGuard Policy SDK & MCP',
+    version: '3.0.0',
+    license: 'MIT',
     description:
-      'Bounded-authority Altana Smart Agentic Wallet & Textile FX cross-border contractor treasury agent on Celo Mainnet (42220).',
+      'Open-source Celo Agent FX & Treasury Guardrail Infrastructure (TypeScript SDK, Streamable-HTTP MCP Server, Altana KeyStore policy gate, Self Agent ID verifier, & Textile FX v2 corridors).',
     url: baseUrl,
     chainId: CELO_CHAIN_ID,
     network: 'Celo Mainnet',
+    mcp: {
+      protocolVersion: '2025-03-26',
+      transport: 'streamable-http',
+      endpoint: `${baseUrl}/api/mcp`,
+    },
+    sdk: {
+      entry: 'sdk/index.ts',
+      repository: 'https://github.com/TranDuy-eth/treasuryguard-celo',
+      license: 'MIT',
+    },
+    selfAgentId: {
+      package: '@selfxyz/agent-sdk',
+      verificationHeaders: [
+        'x-self-agent-address',
+        'x-self-agent-signature',
+        'x-self-agent-timestamp',
+      ],
+      minimumAge: 18,
+      ofacRequired: true,
+    },
     namedUser: {
       name: NAMED_USER_CASE.userName,
       role: NAMED_USER_CASE.role,

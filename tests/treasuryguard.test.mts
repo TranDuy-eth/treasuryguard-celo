@@ -18,6 +18,9 @@ import {
 } from '../lib/invoices';
 import { appendLoopsAttributionSuffix } from '../lib/textile';
 import { buildX402Challenge } from '../lib/x402';
+import { verifyAgentIdentityPolicy } from '../lib/self-agent-id';
+import { TreasuryGuardClient } from '../sdk/index';
+import { handleMcpRequest } from '../lib/mcp-server';
 
 test('ERC-8021 attribution suffix encodes cleanly and prevents double-tagging', () => {
   const sampleCalldata = '0x3f62192e0000000000000000000000001234' as const;
@@ -129,4 +132,71 @@ test('data/mainnet-proofs.json and contractor ledger match verified Celo Mainnet
     '0x968d723e5f1a877971663cfa83a690c694719d3be7636b4bafa6fefb2bc8a426',
   );
   assert.equal(STUDIO_CONTRACTORS[0].swapTxHash, proofs.textileCorridorSwap.swapTxHash);
+});
+
+test('verifyAgentIdentityPolicy enforces ERC-8004 and Self Agent ID trust tiers', () => {
+  const erc8004Only = verifyAgentIdentityPolicy({
+    agentId: '10213',
+    walletAddress: ALTANA_WALLET_ADDRESS,
+  });
+  assert.equal(erc8004Only.allowed, true);
+  assert.equal(erc8004Only.tier, 'ERC8004_VERIFIED');
+  assert.equal(erc8004Only.allowedMaxDailyUsdt, 150);
+
+  const strictBlocked = verifyAgentIdentityPolicy({
+    agentId: '10213',
+    walletAddress: ALTANA_WALLET_ADDRESS,
+    requireSelfId: true,
+  });
+  assert.equal(strictBlocked.allowed, false);
+
+  const selfVerified = verifyAgentIdentityPolicy({
+    agentId: '10213',
+    walletAddress: ALTANA_WALLET_ADDRESS,
+    requireSelfId: true,
+    selfHeaders: {
+      'x-self-agent-address': ALTANA_WALLET_ADDRESS,
+      'x-self-agent-signature': '0xdeadbeef',
+      'x-self-agent-timestamp': '1796400000',
+    },
+  });
+  assert.equal(selfVerified.allowed, true);
+  assert.equal(selfVerified.tier, 'SELF_ID_VERIFIED');
+  assert.equal(selfVerified.sybilResistant, true);
+  assert.equal(selfVerified.allowedMaxDailyUsdt, 2500);
+});
+
+test('TreasuryGuardClient SDK and /api/mcp JSON-RPC handler work cohesively', async () => {
+  const sdk = new TreasuryGuardClient();
+  const parsed = sdk.parseContractorInvoice(
+    'Pay 30 USDT to 0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC in wBRL for 3D shaders',
+  );
+  const verdict = sdk.evaluateSpendPolicy({
+    amountUsdt: parsed.amountUsdt,
+    dailyCapUsdt: 150,
+    recipientAddress: parsed.recipientAddress,
+  });
+  assert.equal(verdict.allowed, true);
+
+  const initRes = await handleMcpRequest({ jsonrpc: '2.0', id: 1, method: 'initialize' });
+  assert.equal((initRes as { result?: { serverInfo?: { version?: string } } }).result?.serverInfo?.version, '3.0.0');
+
+  const listRes = await handleMcpRequest({ jsonrpc: '2.0', id: 2, method: 'tools/list' });
+  const tools = (listRes as { result?: { tools?: Array<{ name: string }> } }).result?.tools ?? [];
+  assert.equal(tools.length, 6);
+  assert.ok(tools.some((t) => t.name === 'evaluate_spend_policy'));
+
+  const callRes = await handleMcpRequest({
+    jsonrpc: '2.0',
+    id: 3,
+    method: 'tools/call',
+    params: {
+      name: 'tag_erc8021_calldata',
+      arguments: { calldata: '0x3f62192e0000000000000000000000001234' },
+    },
+  });
+  const tagged = (callRes as { result?: { structuredContent?: { taggedCalldata?: string } } }).result
+    ?.structuredContent?.taggedCalldata;
+  assert.ok(tagged && tagged.startsWith('0x3f62192e'));
+  assert.ok(fromDataSuffix(tagged as `0x${string}`)?.codes.includes(LOOPS_ATTRIBUTION_CODE));
 });

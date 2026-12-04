@@ -1,7 +1,12 @@
 {
   "name": "treasuryguard-celo",
-  "version": "1.0.0",
-  "private": true,
+  "version": "3.0.0",
+  "license": "MIT",
+  "private": false,
+  "exports": {
+    ".": "./sdk/index.ts",
+    "./self-agent-id": "./lib/self-agent-id.ts"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
